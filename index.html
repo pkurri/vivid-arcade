@@ -1055,6 +1055,58 @@
     });
   }, { threshold: 0.5 });
   document.querySelectorAll('[data-to]').forEach(el => cio.observe(el));
+
+  // Supabase email capture
+  const SUPA_URL = 'https://fymkybnypzffpwdxqdvf.supabase.co';
+  const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5bWt5Ym55cHpmZnB3ZHhxZHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcwNDEzNjYsImV4cCI6MjA5MjYxNzM2Nn0.1yqjhwe5aZub-CilPby8QzAbC5X00jkho64tTofbYIQ';
+
+  document.querySelector('.email-row .btn-primary').addEventListener('click', async () => {
+    const input = document.querySelector('.email-row input');
+    const btn   = document.querySelector('.email-row .btn-primary');
+    const email = input.value.trim();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      input.style.borderColor = '#f43f5e';
+      input.focus();
+      return;
+    }
+
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    input.style.borderColor = '';
+
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/email_signups`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ email })
+      });
+
+      if (res.ok) {
+        input.value = '';
+        btn.textContent = '✓ You\'re on the list!';
+        btn.style.background = 'linear-gradient(135deg,#10b981,#22d3ee)';
+      } else if (res.status === 409) {
+        btn.textContent = 'Already signed up!';
+        btn.style.background = 'linear-gradient(135deg,#f59e0b,#f43f5e)';
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      btn.textContent = 'Try again';
+      btn.disabled = false;
+      btn.style.background = '';
+    }
+  });
+
+  document.querySelector('.email-row input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.querySelector('.email-row .btn-primary').click();
+  });
 </script>
 
 </body>
