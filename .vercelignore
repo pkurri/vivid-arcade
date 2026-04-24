@@ -1,0 +1,21 @@
+blast-cubes/
+chroma-cascade/
+mahjong-zen-garden/
+pixel-chronicles/
+pocket-pets/
+screw-vault/
+pixel-flow-source/
+MahjongTileMatch/
+game-automation-bundle/
+game-studio-mcp/
+aod_documentation/
+Blast Cubes Puzzle Game Template v1.0/
+Bus Stop Jam Template Editor/
+Assets/
+*.md
+*.py
+*.sh
+*.log
+*.json
+!vercel.json
+.claude/
